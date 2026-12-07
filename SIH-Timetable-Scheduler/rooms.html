@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Timetable</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* General Styles and Layout from provided code */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f5f8;
+            color: #333;
+        }
+        
+        .app-body {
+            display: flex;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-arrow {
+            font-size: 20px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .icon-container {
+            width: 40px;
+            height: 40px;
+            background-color: #ede7ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-container .fa-calendar-days {
+            color: #633ea5;
+            font-size: 18px;
+        }
+
+        .title-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111;
+        }
+
+        .sub-title {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .settings-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #f5f5f5;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .pro-badge {
+            background-color: #ede7ff;
+            color: #633ea5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .timetable-nav {
+            width: 100%;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .timetable-nav ul {
+            display: flex;
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            overflow-x: auto;
+        }
+
+        .timetable-nav a {
+            display: flex;
+            align-items: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            color: #555555;
+            font-weight: 500;
+            font-size: 14px;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s ease-in-out;
+            white-space: nowrap;
+        }
+
+        .timetable-nav a i {
+            margin-right: 8px;
+            color: #888888;
+        }
+
+        .timetable-nav li:not(.active) a:hover {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .timetable-nav li.active a {
+            background-color: #f4f2ff;
+            color: #633ea5;
+            border-bottom: 3px solid #633ea5;
+        }
+
+        .timetable-nav li.active a i {
+            color: #633ea5;
+        }
+
+        .content-area {
+            flex-grow: 1;
+            background-color: #ffffff;
+        }
+        
+        .inner-content {
+            padding: 24px 30px;
+        }
+        
+        .inner-content h1 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .card h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #444;
+            margin-top: 0;
+            margin-bottom: 16px;
+        }
+
+        .card h2 i {
+            color: #633ea5;
+        }
+        
+        /* Sidebar styles from provided code */
+        .right-sidebar {
+            width: 320px;
+            flex-shrink: 0;
+            background-color: #f8f9fa;
+            padding: 24px;
+            border-left: 1px solid #ddd;
+            box-sizing: border-box;
+            height: calc(100vh - 65px);
+            overflow-y: auto;
+        }
+
+        .sidebar-card {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-card h2 {
+            margin-top: 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .tips-box ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .tips-box li {
+            padding-left: 20px;
+            position: relative;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .tips-box li::before {
+            content: '💡';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-size: 14px;
+        }
+
+        .demo-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .demo-box:hover {
+            background-color: #f9f9f9;
+        }
+
+        .demo-icon {
+            font-size: 32px;
+            color: #ff0000;
+        }
+
+        .demo-box .text-content h4 {
+            margin: 0;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .demo-box .text-content p {
+            margin: 0;
+            font-size: 13px;
+            color: #777;
+        }
+
+        .help-box {
+            text-align: center;
+        }
+
+        .help-icon-wrapper {
+            width: 40px;
+            height: 40px;
+            background-color: #ede7ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+        }
+
+        .help-icon-wrapper .fa-question {
+            color: #633ea5;
+            font-size: 20px;
+        }
+
+        .help-box p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .schedule-btn {
+            width: 100%;
+            background-color: #633ea5;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .schedule-btn:hover {
+            background-color: #532f8c;
+        }
+
+        .step-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .step-navigation button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid #d0d0d0;
+        }
+        
+        .step-navigation .btn-primary {
+            background-color: #633ea5;
+            color: #ffffff;
+            border-color: #633ea5;
+        }
+        
+        .step-navigation .btn-secondary {
+            background-color: #ffffff;
+            color: #333;
+        }
+        
+        .step-navigation button:disabled {
+            background-color: #f5f5f5;
+            color: #aaa;
+            border-color: #e0e0e0;
+            cursor: not-allowed;
+        }
+        
+        .step-navigation .step-counter {
+            font-size: 14px;
+            color: #777;
+            font-weight: 500;
+        }
+        
+        /* Custom styles for Rooms page */
+        .buildings-section {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 24px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .buildings-section h2 {
+            margin-top: 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        /* --- Info Box Styling --- */
+        .info-box {
+            background-color: #e6f7ff;
+            border: 1px solid #91d5ff;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .info-box h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin: 0 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .info-box h4 i {
+            color: #1890ff; /* Blue icon color */
+            font-size: 16px;
+        }
+
+        .info-box ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin: 0;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .info-box li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            color: #2a6496; /* Blue font color */
+        }
+
+        .info-box li::before {
+            content: '\2022'; /* Unicode for a bullet point */
+            color: #2a6496; /* Blue bullet color */
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+        
+        .info-box p {
+            font-size: 13px;
+            color: #2a6496; /* Blue font color */
+            margin-top: 10px;
+            margin-bottom: 0;
+        }
+
+        /* --- Toggle Switch Styling --- */
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background-color: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 34px;
+            height: 20px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 20px;
+        }
+
+        .slider::before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            width: 14px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #633ea5;
+        }
+
+        input:checked + .slider::before {
+            transform: translateX(14px);
+        }
+        
+        /* Room list specific styles */
+        .room-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            font-weight: 600;
+            color: #555;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .room-header .col, .room-row .col {
+            flex: 1;
+            padding: 0 10px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        
+        .room-header .col:first-child, .room-row .col:first-child { flex: 1.5; }
+        .room-header .col:last-child, .room-row .col:last-child { flex: 0 0 50px; }
+
+        .room-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .room-row:last-child {
+            border-bottom: none;
+        }
+        
+        .room-row input, .room-row select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .room-row .availability {
+            background-color: #e0f2e0;
+            color: #4CAF50;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        
+        .room-row .actions i {
+            color: #b0b0b0;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .room-row .actions i:hover {
+            color: #ff4d4f;
+        }
+
+        /* Room list footer buttons */
+        .room-list-footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        .room-list-footer button {
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            background-color: #f8f9fa;
+            color: #555;
+        }
+
+        .room-list-footer .add-btn {
+            background-color: #633ea5;
+            color: white;
+            border: none;
+        }
+        footer {
+            width: 100%;
+            padding: 20px;
+            background-color: rgb(254, 254, 254);
+            text-align: center;
+        }
+
+        footer img {
+            margin: 10px;
+            height: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-header">
+        <div class="header-left">
+            <i class="fa-solid fa-arrow-left back-arrow"></i>
+            <div class="icon-container">
+                <i class="fa-solid fa-calendar-days"></i>
+            </div>
+            <div class="title-container">
+                <span class="main-title">Edit Timetable</span>
+                <span class="sub-title">CSE</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="settings-btn">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+                <span class="pro-badge">PRO</span>
+            </button>
+        </div>
+    </div>
+    
+    <div class="app-body">
+        
+        <main class="content-area">
+            <nav class="timetable-nav">
+                <ul>
+                    <li><a href="index.html"><i class="fa-solid fa-gear"></i> General Settings</a></li>
+                    <li><a href="subject.html"><i class="fa-solid fa-book-open"></i> Subjects/Courses</a></li>
+                    <li><a href="teacher.html"><i class="fa-solid fa-chalkboard-user"></i> Teachers/Instructors</a></li>
+                    <li><a href="classes.html"><i class="fa-solid fa-school"></i> Classes/Grades</a></li>
+                    <li class="active"><a href="rooms.html"><i class="fa-solid fa-door-open"></i> Rooms</a></li>
+                    <li><a href="lesson.html"><i class="fa-solid fa-list-check"></i> Lessons</a></li>
+                    <li><a href="review.html"><i class="fa-solid fa-wand-magic-sparkles"></i> Review & Generate</a></li>
+                </ul>
+            </nav>
+            <div class="inner-content">
+                <h1><i class="fa-solid fa-door-open"></i> Add your rooms</h1>
+                <p style="margin-top: -10px; font-size: 14px; color: #555;">Add rooms and assign them as home rooms for specific classes (optional).</p>
+
+                <section class="buildings-section">
+                    <h2>Buildings & Rooms</h2>
+                    <div class="info-box">
+                        <h4><i class="fa-solid fa-info-circle"></i> Rooms are Optional</h4>
+                        <p>Only add rooms if your institution has:</p>
+                        <ul>
+                            <li>Shared facilities (labs, computer rooms, music rooms)</li>
+                            <li>Rooms with limited capacity that need scheduling coordination</li>
+                            <li>Classes that require specific room assignments</li>
+                        </ul>
+                        <p>For regular classrooms assigned to specific classes, you don't need to add them here.</p>
+                    </div>
+                    <div class="toggle-container">
+                        <span>Building Mode</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span>Single Building</span>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="room-header">
+                        <div class="col">ROOM NAME</div>
+                        <div class="col">HOME ROOM FOR</div>
+                        <div class="col">AVAILABILITY</div>
+                        <div class="col">ACTIONS</div>
+                    </div>
+
+                    <div class="room-list">
+                        <div class="room-row">
+                            <div class="col"><input type="text" value="103"></div>
+                            <div class="col">
+                                <select>
+                                    <option selected>CSE</option>
+                                    <option>EE</option>
+                                    <option>ENTC</option>
+                                    <option>CIVIL</option>
+                                    <option>MECH</option>
+                                </select>
+                            </div>
+                            <div class="col"><div class="availability"><i class="fa-solid fa-circle-check"></i> All Available</div></div>
+                            <div class="col actions"><i class="fa-solid fa-trash"></i></div>
+                        </div>
+                        <div class="room-row">
+                            <div class="col"><input type="text" value="101"></div>
+                            <div class="col">
+                                <select>
+                                    <option>CSE</option>
+                                    <option>EE</option>
+                                    <option selected>ENTC</option>
+                                    <option>CIVIL</option>
+                                    <option>MECH</option>
+                                </select>
+                            </div>
+                            <div class="col"><div class="availability"><i class="fa-solid fa-circle-check"></i> All Available</div></div>
+                            <div class="col actions"><i class="fa-solid fa-trash"></i></div>
+                        </div>
+                        <div class="room-row">
+                            <div class="col"><input type="text" value="102"></div>
+                            <div class="col">
+                                <select>
+                                    <option>CSE</option>
+                                    <option selected>EE</option>
+                                    <option>ENTC</option>
+                                    <option>CIVIL</option>
+                                    <option>MECH</option>
+                                </select>
+                            </div>
+                            <div class="col"><div class="availability"><i class="fa-solid fa-circle-check"></i> All Available</div></div>
+                            <div class="col actions"><i class="fa-solid fa-trash"></i></div>
+                        </div>
+                        <div class="room-row">
+                            <div class="col"><input type="text" value="105"></div>
+                            <div class="col">
+                                <select>
+                                    <option>CSE</option>
+                                    <option>EE</option>
+                                    <option>ENTC</option>
+                                    <option selected>CIVIL</option>
+                                    <option>MECH</option>
+                                </select>
+                            </div>
+                            <div class="col"><div class="availability"><i class="fa-solid fa-circle-check"></i> All Available</div></div>
+                            <div class="col actions"><i class="fa-solid fa-trash"></i></div>
+                        </div>
+                        <div class="room-row">
+                            <div class="col"><input type="text" value="104"></div>
+                            <div class="col">
+                                <select>
+                                    <option>CSE</option>
+                                    <option>EE</option>
+                                    <option>ENTC</option>
+                                    <option>CIVIL</option>
+                                    <option selected>MECH</option>
+                                </select>
+                            </div>
+                            <div class="col"><div class="availability"><i class="fa-solid fa-circle-check"></i> All Available</div></div>
+                            <div class="col actions"><i class="fa-solid fa-trash"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="room-list-footer">
+                        <button class="btn-secondary">Sort A-Z</button>
+                        <button class="btn-secondary">Bulk import</button>
+                        <button class="btn-primary add-btn"><i class="fa-solid fa-plus"></i> Add Room</button>
+                    </div>
+                </section>
+
+                <div class="step-navigation">
+                    <button class="btn-secondary">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Previous
+                    </button>
+                    <span class="step-counter">Step 5 of 7</span>
+                    <button class="btn-primary">
+                        Next
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+        
+        <aside class="right-sidebar">
+            <section class="sidebar-card tips-box">
+                <h2>Tips & Tricks</h2>
+                <ul>
+                    <li>Add a list of your homerooms and labs.</li>
+                    <li>Assign homerooms to classes, all the periods of those classes will be scheduled in this room unless explicitly specified for some lessons.</li>
+                    <li>Define availability if you have some condition.</li>
+                </ul>
+            </section>
+            <a href="#" class="sidebar-card demo-box">
+                <i class="fa-brands fa-youtube demo-icon"></i>
+                <div class="text-content">
+                    <h4>Demo Video Tutorial</h4>
+                    <p>Click to watch in a new tab</p>
+                </div>
+            </a>
+            <section class="sidebar-card help-box">
+                <div class="help-icon-wrapper">
+                    <i class="fa-solid fa-question"></i>
+                </div>
+                <h2>Need help?</h2>
+                <p>A timetable assistant will be there to answer your questions.</p>
+                <button class="schedule-btn">Schedule a Call</button>
+            </section>
+        </aside>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const roomList = document.querySelector('.room-list');
+            const addRoomBtn = document.querySelector('.add-btn');
+
+            // Function to create a new room row
+            const createRoomRow = (name = "") => {
+                const newRow = document.createElement('div');
+                newRow.classList.add('room-row');
+                newRow.innerHTML = `
+                    <div class="col"><input type="text" value="${name}" placeholder="Room Name"></div>
+                    <div class="col">
+                        <select>
+                            <option>CSE</option>
+                            <option>EE</option>
+                            <option>ENTC</option>
+                            <option>CIVIL</option>
+                            <option>MECH</option>
+                        </select>
+                    </div>
+                    <div class="col"><div class="availability"><i class="fa-solid fa-circle-check"></i> All Available</div></div>
+                    <div class="col actions"><i class="fa-solid fa-trash"></i></div>
+                `;
+                return newRow;
+            };
+
+            // Add new room on button click
+            addRoomBtn.addEventListener('click', () => {
+                const newRoomRow = createRoomRow();
+                roomList.appendChild(newRoomRow);
+            });
+
+            // Handle delete action using event delegation
+            roomList.addEventListener('click', (event) => {
+                const trashIcon = event.target.closest('.fa-trash');
+                if (trashIcon) {
+                    const rowToRemove = trashIcon.closest('.room-row');
+                    if (rowToRemove) {
+                        rowToRemove.remove();
+                    }
+                }
+            });
+        });
+    </script>
+    <footer>
+<br>
+Made with &hearts; by Mr Wangler <br> 
+       <a href="https://wanglerabhishek.netlify.app/" target="_blank">&#169; <b><u>Wangler Abhishek</u></b> <br></a>
+      Designed and Developed by <b>Abhishek</b>
+      <b>B-Tech 1<sup>st</sup> Year</b>
+</footer>
+</body>
+</html>

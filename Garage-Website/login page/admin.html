@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin Dashboard</title>
+<style>
+    body {
+        background-color: rgb(99, 7, 220);
+        text-align: center;
+        font-family: Arial;
+        padding: 50px;
+        color: white;
+    }
+    button { padding: 10px 20px; margin-top: 20px; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1 id="greeting">Hello!</h1>
+<button id="logoutBtn">Logout</button>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyC0kaduUXcBBLyswS9BaG-Ihp-Yrqqu-sA",
+  authDomain: "logindetails-1ac9c.firebaseapp.com",
+  projectId: "logindetails-1ac9c",
+    storageBucket: "logindetails-1ac9c.appspot.com",
+  messagingSenderId: "568856976589",
+  appId: "1:568856976589:web:8bf1e2978e35f340159d84",
+  measurementId: "G-379JCVSD48"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth();
+const db = getFirestore();
+
+const greeting = document.getElementById('greeting');
+const logoutBtn = document.getElementById('logoutBtn');
+
+// Check if user is logged in
+onAuthStateChanged(auth, async (user) => {
+    if(user){
+        try {
+            const userDocRef = doc(db, "users", user.uid);
+            const userDocSnap = await getDoc(userDocRef);
+
+            if(userDocSnap.exists()){
+                const userData = userDocSnap.data();
+                
+                // Show greeting + name regardless of role
+                const name = userData.name || "User"; // fallback if name missing
+                greeting.textContent = `${getTimeGreeting()} ${name}`;
+
+                // Redirect if not admin
+                if(userData.role !== "admin") {
+                    setTimeout(() => window.location.href = "index.html", 2000);
+                }
+
+            } else {
+                alert("User data not found!");
+                window.location.href = "index.html";
+            }
+        } catch(err){
+            console.error(err);
+            alert("Error fetching user data!");
+            window.location.href = "index.html";
+        }
+    } else {
+        window.location.href = "index.html";
+    }
+});
+
+// Logout
+logoutBtn.addEventListener('click', () => {
+    signOut(auth).then(() => { window.location.href = "index.html"; });
+});
+
+// Time-based greeting
+function getTimeGreeting(){
+    const hour = new Date().getHours();
+    if(hour < 12) return "Good Morning,";
+    else if(hour < 18) return "Good Afternoon,";
+    else if(hour < 21) return "Good Evening,";
+    else return "Good Night,";
+}
+</script>
+</body>
+</html>

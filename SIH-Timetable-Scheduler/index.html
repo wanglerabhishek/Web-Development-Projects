@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Timetable</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Basic Reset and Global Styles */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f5f8;
+            color: #333;
+        }
+        
+        .app-body {
+            display: flex;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-arrow {
+            font-size: 20px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .icon-container {
+            width: 40px;
+            height: 40px;
+            background-color: #ede7ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-container .fa-calendar-days {
+            color: #633ea5;
+            font-size: 18px;
+        }
+
+        .title-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111;
+        }
+
+        .sub-title {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .settings-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #f5f5f5;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .pro-badge {
+            background-color: #ede7ff;
+            color: #633ea5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .timetable-nav {
+            width: 100%;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .timetable-nav ul {
+            display: flex;
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            overflow-x: auto;
+        }
+
+        .timetable-nav a {
+            display: flex;
+            align-items: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            color: #555555;
+            font-weight: 500;
+            font-size: 14px;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s ease-in-out;
+            white-space: nowrap;
+        }
+
+        .timetable-nav a i {
+            margin-right: 8px;
+            color: #888888;
+        }
+
+        .timetable-nav li:not(.active) a:hover {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .timetable-nav li.active a {
+            background-color: #f4f2ff;
+            color: #633ea5;
+            border-bottom: 3px solid #633ea5;
+        }
+
+        .timetable-nav li.active a i {
+            color: #633ea5;
+        }
+
+        .content-area {
+            flex-grow: 1;
+            background-color: #ffffff; /* Set to white like in screenshot */
+        }
+        
+        .inner-content {
+            padding: 24px 30px;
+        }
+        
+        .inner-content h1 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        
+        /* Card Header with Icon Styling */
+        .card h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #444;
+            margin-top: 0;
+            margin-bottom: 16px;
+        }
+
+        .card h2 i {
+            color: #633ea5; /* Icon color */
+        }
+        
+        /* Form element styling */
+        label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box; /* Important for 100% width */
+        }
+        
+        .link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #633ea5;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .days-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .day-btn {
+            flex: 1;
+            padding: 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #fafafa;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            color: #888;
+            position: relative;
+            text-align: center;
+        }
+        
+        .day-btn .day-name {
+            display: block;
+        }
+
+        .day-btn .day-icon {
+            color: #ccc;
+            font-size: 1.2em;
+        }
+
+        .day-btn.selected {
+            background-color: #e6f7e7;
+            border-color: #4CAF50;
+            color: #2e7d32;
+        }
+        
+        .day-btn.selected .day-icon {
+            color: #4CAF50;
+        }
+        
+        .day-toggle-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .day-toggle-container span {
+            font-size: 14px;
+            color: #555;
+        }
+        
+        .day-legend {
+            margin-top: 20px;
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+            color: #555;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .school-day { background-color: #e6f7e7; border: 1px solid #4CAF50; }
+        .days-off { background-color: #fafafa; border: 1px solid #ddd; }
+
+
+        .right-sidebar {
+            width: 320px;
+            flex-shrink: 0;
+            background-color: #f8f9fa;
+            padding: 24px;
+            border-left: 1px solid #ddd;
+            box-sizing: border-box;
+            height: calc(100vh - 65px);
+            overflow-y: auto;
+        }
+
+        .sidebar-card {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-card h2 {
+            margin-top: 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .tips-box ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .tips-box li {
+            padding-left: 20px;
+            position: relative;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .tips-box li::before {
+            content: '💡';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-size: 14px;
+        }
+
+        .demo-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .demo-box:hover {
+            background-color: #f9f9f9;
+        }
+
+        .demo-icon {
+            font-size: 32px;
+            color: #ff0000;
+        }
+
+        .demo-box .text-content h4 {
+            margin: 0;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .demo-box .text-content p {
+            margin: 0;
+            font-size: 13px;
+            color: #777;
+        }
+
+        .help-box {
+            text-align: center;
+        }
+
+        .help-icon-wrapper {
+            width: 40px;
+            height: 40px;
+            background-color: #ede7ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+        }
+
+        .help-icon-wrapper .fa-question {
+            color: #633ea5;
+            font-size: 20px;
+        }
+
+        .help-box p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .schedule-btn {
+            width: 100%;
+            background-color: #633ea5;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .schedule-btn:hover {
+            background-color: #532f8c;
+        }
+
+        .step-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .step-navigation button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid #d0d0d0;
+        }
+        
+        .step-navigation .btn-primary {
+            background-color: #633ea5;
+            color: #ffffff;
+            border-color: #633ea5;
+        }
+        
+        .step-navigation .btn-secondary {
+            background-color: #ffffff;
+            color: #333;
+        }
+        
+        .step-navigation button:disabled {
+            background-color: #f5f5f5;
+            color: #aaa;
+            border-color: #e0e0e0;
+            cursor: not-allowed;
+        }
+        
+        .step-navigation .step-counter {
+            font-size: 14px;
+            color: #777;
+            font-weight: 500;
+        }
+        footer {
+            width: 100%;
+            padding: 20px;
+            background-color: rgb(254, 254, 254);
+            text-align: center;
+        }
+
+        footer img {
+            margin: 10px;
+            height: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-header">
+        <div class="header-left">
+            <i class="fa-solid fa-arrow-left back-arrow"></i>
+            <div class="icon-container">
+                <i class="fa-solid fa-calendar-days"></i>
+            </div>
+            <div class="title-container">
+                <span class="main-title">Edit Timetable</span>
+                <span class="sub-title">CSE</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="settings-btn">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+                <span class="pro-badge">PRO</span>
+            </button>
+        </div>
+    </div>
+    
+    <div class="app-body">
+        
+        <main class="content-area">
+            <nav class="timetable-nav">
+                <ul>
+                    <li class="active"><a href="index.html"><i class="fa-solid fa-gear"></i> General Settings</a></li>
+                    <li><a href="subject.html"><i class="fa-solid fa-book"></i> Subjects/Courses</a></li>
+                    <li><a href="teacher.html"><i class="fa-solid fa-chalkboard-user"></i> Teachers/Instructors</a></li>
+                    <li><a href="classes.html"><i class="fa-solid fa-school"></i> Classes/Grades</a></li>
+                    <li><a href="rooms.html"><i class="fa-solid fa-door-open"></i> Rooms</a></li>
+                    <li><a href="lesson.html"><i class="fa-solid fa-list-check"></i> Lessons</a></li>
+                    <li><a href="review.html"><i class="fa-solid fa-wand-magic-sparkles"></i> Review & Generate</a></li>
+                </ul>
+            </nav>
+            <div class="inner-content">
+                <h1>Set up basic timetable parameters</h1>
+                
+                <section class="card">
+                    <h2><i class="fa-solid fa-pencil"></i> Timetable Name</h2>
+                    <input type="text" value="CSE" placeholder="Timetable Name">
+                </section>
+
+                <section class="card">
+                    <h2><i class="fa-solid fa-clock"></i> Time Settings</h2>
+                    <label for="periods">Periods Per Day</label>
+                    <input type="number" id="periods" value="7">
+                    <a href="#" class="link">Show Period & Break Timings</a>
+                </section>
+
+                <section class="card">
+                    <h2><i class="fa-solid fa-calendar-days"></i> Days Configuration</h2>
+                     <div class="day-toggle-container">
+                        <span>(5 school days selected)</span>
+                        <button class="settings-btn">Switch to Fortnightly</button>
+                    </div>
+                    
+                    <p style="font-size: 14px; color: #555;">Select which days are school days. The remaining days will be considered days off.</p>
+
+                    <div class="days-container">
+                        <button class="day-btn">
+                            <span class="day-name">Sun</span>
+                            <span class="day-icon">*</span>
+                        </button>
+                        <button class="day-btn selected">
+                            <span class="day-name">Mon</span>
+                            <span class="day-icon"><i class="fa-solid fa-circle-check"></i></span>
+                        </button>
+                        <button class="day-btn selected">
+                            <span class="day-name">Tue</span>
+                            <span class="day-icon"><i class="fa-solid fa-circle-check"></i></span>
+                        </button>
+                        <button class="day-btn selected">
+                            <span class="day-name">Wed</span>
+                            <span class="day-icon"><i class="fa-solid fa-circle-check"></i></span>
+                        </button>
+                        <button class="day-btn selected">
+                            <span class="day-name">Thu</span>
+                            <span class="day-icon"><i class="fa-solid fa-circle-check"></i></span>
+                        </button>
+                        <button class="day-btn selected">
+                            <span class="day-name">Fri</span>
+                            <span class="day-icon"><i class="fa-solid fa-circle-check"></i></span>
+                        </button>
+                        <button class="day-btn">
+                            <span class="day-name">Sat</span>
+                            <span class="day-icon">*</span>
+                        </button>
+                    </div>
+                    <div class="day-legend">
+                        <div class="legend-item"><span class="legend-dot school-day"></span> School Days</div>
+                        <div class="legend-item"><span class="legend-dot days-off"></span> Days Off</div>
+                    </div>
+                </section>
+
+                <div class="step-navigation">
+                    <button class="btn-secondary" disabled>
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Previous
+                    </button>
+                    <span class="step-counter">Step 1 of 7</span>
+                    <button class="btn-primary">
+                        Next
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+        
+        <aside class="right-sidebar">
+            <section class="sidebar-card tips-box">
+                <h2>Tips & Tricks</h2>
+                <ul>
+                    <li>Give a name to the timetable.</li>
+                    <li>Add your desired number of periods.</li>
+                    <li>Optionally you can add the period timings also, not required.</li>
+                    <li>Optionally you can add breaks too if you want them to be shown in the printed timetable.</li>
+                    <li>Select the days when your institute is operational.</li>
+                    <li>You can also switch to fortnightly timetable if your institute has bi-weekly schedule.</li>
+                </ul>
+            </section>
+            <a href="#" class="sidebar-card demo-box">
+                <i class="fa-brands fa-youtube demo-icon"></i>
+                <div class="text-content">
+                    <h4>Demo Video Tutorial</h4>
+                    <p>Click to watch in a new tab</p>
+                </div>
+            </a>
+            <section class="sidebar-card help-box">
+                <div class="help-icon-wrapper">
+                    <i class="fa-solid fa-question"></i>
+                </div>
+                <h2>Need help?</h2>
+                <p>A timetable assistant will be there to answer your questions.</p>
+                <button class="schedule-btn">Schedule a Call</button>
+            </section>
+        </aside>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const dayButtons = document.querySelectorAll('.day-btn');
+
+            dayButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const day = button.querySelector('.day-name').textContent.trim();
+                    if (day !== 'Sun' && day !== 'Sat') {
+                        button.classList.toggle('selected');
+                    }
+                });
+            });
+        });
+    </script>
+    <footer>
+<br>
+Made with &hearts; by Mr Wangler <br> 
+       <a href="https://wanglerabhishek.netlify.app/" target="_blank">&#169; <b><u>Wangler Abhishek</u></b> <br></a>
+      Designed and Developed by <b>Abhishek</b>
+      <b>B-Tech 1<sup>st</sup> Year</b>
+</footer>
+</body>
+</html>

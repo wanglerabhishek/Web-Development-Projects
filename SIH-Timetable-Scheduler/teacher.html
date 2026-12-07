@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Timetable</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* General Styles and Layout from provided code */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f5f8;
+            color: #333;
+        }
+        
+        .app-body {
+            display: flex;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-arrow {
+            font-size: 20px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .icon-container {
+            width: 40px;
+            height: 40px;
+            background-color: #ede7ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-container .fa-calendar-days {
+            color: #633ea5;
+            font-size: 18px;
+        }
+
+        .title-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111;
+        }
+
+        .sub-title {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .settings-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #f5f5f5;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .pro-badge {
+            background-color: #ede7ff;
+            color: #633ea5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .timetable-nav {
+            width: 100%;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .timetable-nav ul {
+            display: flex;
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            overflow-x: auto;
+        }
+
+        .timetable-nav a {
+            display: flex;
+            align-items: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            color: #555555;
+            font-weight: 500;
+            font-size: 14px;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s ease-in-out;
+            white-space: nowrap;
+        }
+
+        .timetable-nav a i {
+            margin-right: 8px;
+            color: #888888;
+        }
+
+        .timetable-nav li:not(.active) a:hover {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .timetable-nav li.active a {
+            background-color: #f4f2ff;
+            color: #633ea5;
+            border-bottom: 3px solid #633ea5;
+        }
+
+        .timetable-nav li.active a i {
+            color: #633ea5;
+        }
+
+        .content-area {
+            flex-grow: 1;
+            background-color: #ffffff;
+        }
+        
+        .inner-content {
+            padding: 24px 30px;
+        }
+        
+        .inner-content h1 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .card h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #444;
+            margin-top: 0;
+            margin-bottom: 16px;
+        }
+
+        .card h2 i {
+            color: #633ea5;
+        }
+        
+        /* Sidebar styles from provided code */
+        .right-sidebar {
+            width: 320px;
+            flex-shrink: 0;
+            background-color: #f8f9fa;
+            padding: 24px;
+            border-left: 1px solid #ddd;
+            box-sizing: border-box;
+            height: calc(100vh - 65px);
+            overflow-y: auto;
+        }
+
+        .sidebar-card {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-card h2 {
+            margin-top: 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .tips-box ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .tips-box li {
+            padding-left: 20px;
+            position: relative;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .tips-box li::before {
+            content: '💡';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-size: 14px;
+        }
+
+        .demo-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .demo-box:hover {
+            background-color: #f9f9f9;
+        }
+
+        .demo-icon {
+            font-size: 32px;
+            color: #ff0000;
+        }
+
+        .demo-box .text-content h4 {
+            margin: 0;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .demo-box .text-content p {
+            margin: 0;
+            font-size: 13px;
+            color: #777;
+        }
+
+        .help-box {
+            text-align: center;
+        }
+
+        .help-icon-wrapper {
+            width: 40px;
+            height: 40px;
+            background-color: #ede7ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+        }
+
+        .help-icon-wrapper .fa-question {
+            color: #633ea5;
+            font-size: 20px;
+        }
+
+        .help-box p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .schedule-btn {
+            width: 100%;
+            background-color: #633ea5;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .schedule-btn:hover {
+            background-color: #532f8c;
+        }
+
+        .step-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .step-navigation button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid #d0d0d0;
+        }
+        
+        .step-navigation .btn-primary {
+            background-color: #633ea5;
+            color: #ffffff;
+            border-color: #633ea5;
+        }
+        
+        .step-navigation .btn-secondary {
+            background-color: #ffffff;
+            color: #333;
+        }
+        
+        .step-navigation button:disabled {
+            background-color: #f5f5f5;
+            color: #aaa;
+            border-color: #e0e0e0;
+            cursor: not-allowed;
+        }
+        
+        .step-navigation .step-counter {
+            font-size: 14px;
+            color: #777;
+            font-weight: 500;
+        }
+        
+        /* Custom styles for Teachers list */
+        .teacher-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            font-weight: 600;
+            color: #555;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .teacher-header .col, .teacher-row .col {
+            flex: 1;
+            padding: 0 10px;
+            font-size: 14px;
+        }
+        
+        .teacher-header .col:first-child { flex: 2; }
+        .teacher-row .col:first-child { flex: 2; }
+
+        .teacher-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .teacher-row:last-child {
+            border-bottom: none;
+        }
+        
+        .teacher-row input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .teacher-row .availability {
+            background-color: #e0f2e0;
+            color: #4CAF50;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        
+        .teacher-row .actions i {
+            color: #b0b0b0;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .teacher-row .actions i:hover {
+            color: #ff4d4f;
+        }
+
+        /* Teacher list footer buttons */
+        .teacher-list-footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        .teacher-list-footer button {
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            background-color: #f8f9fa;
+            color: #555;
+        }
+
+        .teacher-list-footer .add-btn {
+            background-color: #633ea5;
+            color: white;
+            border: none;
+        }
+        footer {
+            width: 100%;
+            padding: 20px;
+            background-color: rgb(254, 254, 254);
+            text-align: center;
+        }
+
+        footer img {
+            margin: 10px;
+            height: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-header">
+        <div class="header-left">
+            <i class="fa-solid fa-arrow-left back-arrow"></i>
+            <div class="icon-container">
+                <i class="fa-solid fa-calendar-days"></i>
+            </div>
+            <div class="title-container">
+                <span class="main-title">Edit Timetable</span>
+                <span class="sub-title">CSE</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="settings-btn">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+                <span class="pro-badge">PRO</span>
+            </button>
+        </div>
+    </div>
+    
+    <div class="app-body">
+        
+        <main class="content-area">
+            <nav class="timetable-nav">
+                <ul>
+                    <li><a href="index.html"><i class="fa-solid fa-gear"></i> General Settings</a></li>
+                    <li><a href="subject.html"><i class="fa-solid fa-book-open"></i> Subjects/Courses</a></li>
+                    <li class="active"><a href="teacher.html"><i class="fa-solid fa-chalkboard-user"></i> Teachers/Instructors</a></li>
+                    <li><a href="classes.html"><i class="fa-solid fa-school"></i> Classes/Grades</a></li>
+                    <li><a href="rooms.html"><i class="fa-solid fa-door-open"></i> Rooms</a></li>
+                    <li><a href="lesson.html"><i class="fa-solid fa-list-check"></i> Lessons</a></li>
+                    <li><a href="review.html"><i class="fa-solid fa-wand-magic-sparkles"></i> Review & Generate</a></li>
+                </ul>
+            </nav>
+            <div class="inner-content">
+                <h1><i class="fa-solid fa-chalkboard-user"></i> Teachers</h1>
+                <p style="margin-top: -10px; font-size: 14px; color: #555;">Add teachers who will be teaching the subjects. You can also set their time off preferences.</p>
+
+                <section class="card">
+                    <div class="teacher-header">
+                        <div class="col">NAME</div>
+                        <div class="col">AVAILABILITY</div>
+                        <div class="col">ACTIONS</div>
+                    </div>
+
+                    <div class="teacher-list">
+                        <div class="teacher-row">
+                            <div class="col"><input type="text" value="ABHISHEK"></div>
+                            <div class="col"><div class="availability"><i class="fa-solid fa-circle-check"></i> All Available</div></div>
+                            <div class="col actions"><i class="fa-solid fa-trash"></i></div>
+                        </div>
+                        <div class="teacher-row">
+                            <div class="col"><input type="text" value="SHIVANI"></div>
+                            <div class="col"><div class="availability"><i class="fa-solid fa-circle-check"></i> All Available</div></div>
+                            <div class="col actions"><i class="fa-solid fa-trash"></i></div>
+                        </div>
+                        <div class="teacher-row">
+                            <div class="col"><input type="text" value="SIMMI"></div>
+                            <div class="col"><div class="availability"><i class="fa-solid fa-circle-check"></i> All Available</div></div>
+                            <div class="col actions"><i class="fa-solid fa-trash"></i></div>
+                        </div>
+                        <div class="teacher-row">
+                            <div class="col"><input type="text" value="GAUTAM"></div>
+                            <div class="col"><div class="availability"><i class="fa-solid fa-circle-check"></i> All Available</div></div>
+                            <div class="col actions"><i class="fa-solid fa-trash"></i></div>
+                        </div>
+                        <div class="teacher-row">
+                            <div class="col"><input type="text" value="AYUSH"></div>
+                            <div class="col"><div class="availability"><i class="fa-solid fa-circle-check"></i> All Available</div></div>
+                            <div class="col actions"><i class="fa-solid fa-trash"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="teacher-list-footer">
+                        <button class="btn-secondary">Sort A-Z</button>
+                        <button class="btn-secondary">Bulk import</button>
+                        <button class="btn-primary add-btn"><i class="fa-solid fa-plus"></i> Add Teacher</button>
+                    </div>
+                </section>
+
+                <div class="step-navigation">
+                    <button class="btn-secondary">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Previous
+                    </button>
+                    <span class="step-counter">Step 3 of 7</span>
+                    <button class="btn-primary">
+                        Next
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+        
+        <aside class="right-sidebar">
+            <section class="sidebar-card tips-box">
+                <h2>Tips & Tricks</h2>
+                <ul>
+                    <li>Add names of all the teaching staff in your institute.</li>
+                    <li>Define their availability, helpful in handling part-time staff.</li>
+                    <li>Add them one by one or in bulk.</li>
+                </ul>
+            </section>
+            <a href="#" class="sidebar-card demo-box">
+                <i class="fa-brands fa-youtube demo-icon"></i>
+                <div class="text-content">
+                    <h4>Demo Video Tutorial</h4>
+                    <p>Click to watch in a new tab</p>
+                </div>
+            </a>
+            <section class="sidebar-card help-box">
+                <div class="help-icon-wrapper">
+                    <i class="fa-solid fa-question"></i>
+                </div>
+                <h2>Need help?</h2>
+                <p>A timetable assistant will be there to answer your questions.</p>
+                <button class="schedule-btn">Schedule a Call</button>
+            </section>
+        </aside>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const teacherList = document.querySelector('.teacher-list');
+            const addTeacherBtn = document.querySelector('.add-btn');
+
+            // Function to create a new teacher row
+            const createTeacherRow = (name = "") => {
+                const newRow = document.createElement('div');
+                newRow.classList.add('teacher-row');
+                newRow.innerHTML = `
+                    <div class="col"><input type="text" value="${name}" placeholder="Teacher Name"></div>
+                    <div class="col"><div class="availability"><i class="fa-solid fa-circle-check"></i> All Available</div></div>
+                    <div class="col actions"><i class="fa-solid fa-trash"></i></div>
+                `;
+                return newRow;
+            };
+
+            // Add new teacher on button click
+            addTeacherBtn.addEventListener('click', () => {
+                const newTeacherRow = createTeacherRow();
+                teacherList.appendChild(newTeacherRow);
+            });
+
+            // Handle delete action using event delegation
+            teacherList.addEventListener('click', (event) => {
+                const trashIcon = event.target.closest('.fa-trash');
+                if (trashIcon) {
+                    const rowToRemove = trashIcon.closest('.teacher-row');
+                    if (rowToRemove) {
+                        rowToRemove.remove();
+                    }
+                }
+            });
+        });
+    </script>
+    <footer>
+<br>
+Made with &hearts; by Mr Wangler <br> 
+       <a href="https://wanglerabhishek.netlify.app/" target="_blank">&#169; <b><u>Wangler Abhishek</u></b> <br></a>
+      Designed and Developed by <b>Abhishek</b>
+      <b>B-Tech 1<sup>st</sup> Year</b>
+</footer>
+</body>
+</html>

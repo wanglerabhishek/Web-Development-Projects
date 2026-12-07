@@ -1,0 +1,149 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+}
+body { overflow-x: hidden; }
+
+a { text-decoration: none; }
+
+.upper, .navbar, #linksf, .group, .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.upper {
+  justify-content: space-between;
+  padding: 10px;
+}
+.upper img { max-width: 100px; }
+.upper p { flex: 1; font-size: 16px; padding: 10px; }
+
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background: rgb(38, 116, 205);
+  padding: 20px;
+  justify-content: space-between;
+}
+#logo {
+  margin-right: 40px;
+  color: white;
+  font-weight: bold;
+}
+#home { color: rgb(5, 23, 230); }
+
+#pictures {
+  padding: 10px;
+  margin-top: 30px;
+}
+
+.pic1 {
+  width: 280px;
+  height: 350px;
+  border: 2px solid black;
+  background: #e51515 center/cover no-repeat;
+}
+
+.caption {
+  text-align: center;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.container {
+  align-items: flex-start;
+  gap: 30px;
+  padding: 20px;
+}
+
+.left { flex: 1; max-width: 1000px; }
+.left img {
+  width: 100%;
+  height: 720px;
+  object-fit: cover;
+  border: 2px solid #ccc;
+}
+
+.right { width: 580px; }
+
+.latest-news {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+#notice {
+  border: 10px solid #000;
+  padding: 1%;
+  background: #f9f9f9;
+  font-size: x-large;
+  width: 100%;
+  height: 660px;
+  overflow-y: auto;
+}
+
+#notice a {
+  display: block;
+  margin-bottom: 8px;
+  color: #0077cc;
+  font-weight: bold;
+}
+
+main {
+  background: #0283ed8e;
+  padding: 10px;
+}
+
+#about {
+  text-align: center;
+  width: 100%;
+  padding: 10px;
+  background: antiquewhite;
+}
+#about p {
+  font-size: 18px;
+  padding: 10px;
+  text-align: justify;
+}
+
+footer {
+  width: 100%;
+  padding: 20px;
+  background: rgb(142, 181, 225);
+  text-align: center;
+}
+footer img {
+  margin: 10px;
+  height: 40px;
+}
+
+@media (max-width: 768px) {
+  .upper, .navbar, .group, .container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .pic1 {
+    width: 90vw;
+    height: 300px;
+  }
+
+  #logo { margin-right: 0; }
+  #notice { font-size: medium; }
+  #about p { font-size: 16px; }
+  
+  .left img, #notice { height: auto; }
+  .left, .right { width: 95%; }
+
+  footer iframe {
+    width: 100%;
+    height: auto;
+  }
+}

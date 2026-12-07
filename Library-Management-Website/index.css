@@ -1,0 +1,266 @@
+*{
+  padding: 0;
+  margin: 0;
+  text-decoration: none;
+}
+
+header{
+  padding: 10px 4px;
+  background-color: #e6f0fa;
+}
+#libname {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  font-family: fantasy;
+  font-size: 40px;
+  color: #000;
+  letter-spacing: 4px;
+  flex-wrap: wrap;
+}
+
+.lib-title {
+  flex: 1;
+}
+
+.lib-logos {
+  display: flex;
+  gap: 15px;
+}
+
+.lib-logos img {
+  height: 60px;
+  width: auto;
+}
+.tagline {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 16px;
+  color: #555;
+  letter-spacing: 1px;
+  margin-top: 5px;
+}
+
+#navbar{
+  background-color: whitesmoke;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif ;
+  font-size: 20px;
+  display: flex;
+  justify-content: space-evenly;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.hover-slider {
+  width: 100%;
+  height: 700px;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.slider-container {
+  position: relative;
+  height: 100%;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+.slider-container:hover .slide:nth-child(2) {
+  opacity: 1;
+}
+
+
+.slider-container:hover .slide:nth-child(4) {
+  opacity: 1;
+}
+
+.slide.show {
+  opacity: 1;
+}
+.category-search {
+  background: #eaf3f9;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.category-search h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+.category-form {
+  max-width: 600px;
+  margin: auto;
+  display: flex;
+  background: #fff;
+  border-radius: 50px;
+  padding: 10px 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.category-form input[type="text"] {
+  flex: 1;
+  padding: 15px 20px;
+  font-size: 18px;
+  border: none;
+  outline: none;
+  border-radius: 50px;
+}
+
+.category-form button {
+  padding: 12px 25px;
+  font-size: 16px;
+  background-color: #2980b9;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.category-form button:hover {
+  background-color: #1c5985;
+}
+
+.library-info {
+  background-color: #f4f9ff;
+  padding: 40px 20px;
+  font-family: Arial, sans-serif;
+  color: #2c3e50;
+}
+
+.library-info .container {
+  max-width: 900px;
+  margin: auto;
+}
+
+.library-info h2 {
+  font-size: 22px;
+  margin-bottom: 12px;
+  color: #1a5276;
+  border-bottom: 2px solid #2980b9;
+  padding-bottom: 5px;
+}
+
+.library-info ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin-bottom: 30px;
+}
+
+.library-info ul li {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+.library-rules {
+  background-color: #fffdf7;
+  padding: 40px 20px;
+  font-family: Arial, sans-serif;
+  color: #2c2c2c;
+  border-top: 1px solid #ccc;
+}
+
+.rules-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  max-width: 100%;
+  margin: auto;
+  gap: 20px;
+}
+
+.rules-text {
+  flex: 1 1 60%;
+}
+
+.rules-text h2 {
+  font-size: 22px;
+  color: #7a5c00;
+  border-bottom: 2px solid #d4af37;
+  padding-bottom: 5px;
+  margin-bottom: 15px;
+}
+
+.rules-text ul {
+  list-style-type: square;
+  padding-left: 20px;
+}
+
+.rules-text li {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+.rules-image {
+  flex: 1 1 35%;
+  text-align: center;
+}
+
+.rules-image img {
+  max-width: 500px;
+  height: 350px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+footer {
+  padding: 20px;
+  background-color: rgb(254, 254, 254);
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+footer img {
+  margin: 10px;
+  height: 40px;
+}
+@media screen and (max-width: 768px) {
+  #libname {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 26px;
+  }
+
+  .lib-logos {
+    justify-content: flex-start;
+    margin-top: 10px;
+  }
+
+  #navbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .category-form {
+    flex-direction: column;
+  }
+
+  .category-form input,
+  .category-form button {
+    width: 100%;
+    border-radius: 10px;
+  }
+
+  .rules-container {
+    flex-direction: column;
+  }
+
+  .rules-text,
+  .rules-image {
+    flex: 1 1 100%;
+  }
+
+  .slide {
+    object-fit: cover;
+  }
+}

@@ -1,0 +1,119 @@
+*{
+  padding: 0;
+  margin: 0;
+  text-decoration: none;
+}
+
+header{
+  padding: 10px 4px;
+  background-color: #e6f0fa;
+}
+#libname {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  font-family: fantasy;
+  font-size: 40px;
+  color: #000;
+  letter-spacing: 4px;
+  flex-wrap: wrap;
+}
+
+.lib-title {
+  flex: 1;
+}
+
+.lib-logos {
+  display: flex;
+  gap: 15px;
+}
+
+.lib-logos img {
+  height: 60px;
+  width: auto;
+}
+.tagline {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 16px;
+  color: #555;
+  letter-spacing: 1px;
+  margin-top: 5px;
+}
+
+
+#navbar{
+  background-color: whitesmoke;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif ;
+  font-size: 20px;
+  display: flex;
+  justify-content: space-evenly;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 30px 20px;
+      font-size: 25px;
+      font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+    h2 {
+      color: #1e3a5f;
+      border-bottom: 2px solid #ccc;
+      padding-bottom: 8px;
+    }
+footer {
+  padding: 20px;
+  background-color: rgb(254, 254, 254);
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+footer img {
+  margin: 10px;
+  height: 40px;
+}
+@media screen and (max-width: 768px) {
+  #libname {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 26px;
+  }
+
+  .lib-logos {
+    justify-content: flex-start;
+    margin-top: 10px;
+  }
+
+  #navbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .category-form {
+    flex-direction: column;
+  }
+
+  .category-form input,
+  .category-form button {
+    width: 100%;
+    border-radius: 10px;
+  }
+
+  .rules-container {
+    flex-direction: column;
+  }
+
+  .rules-text,
+  .rules-image {
+    flex: 1 1 100%;
+  }
+
+  .slide {
+    object-fit: cover;
+  }
+}
