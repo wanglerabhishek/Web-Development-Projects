@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flipkart Cart Clone</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f3f6;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar {
+      background: #2874f0;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+    }
+    .navbar .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .search-container {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border-radius: 4px;
+      padding: 4px 10px;
+      width: 500px;
+      max-width: 90%;
+    }
+    .search-container input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 15px;
+    }
+    .search-container button {
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      color: #2874f0;
+    }
+
+    .navbar .account {
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .container {
+      display: flex;
+      width: 95%;
+      margin: 20px auto;
+      gap: 20px;
+    }
+    .cart {
+      flex: 2;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    .cart h2 {
+      font-size: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 10px;
+    }
+    .item {
+      display: flex;
+      border-bottom: 1px solid #ddd;
+      padding: 15px 0;
+      align-items: center;
+    }
+    .item img {
+      width: 100px;
+      border-radius: 6px;
+    }
+    .item-details {
+      flex: 1;
+      margin-left: 15px;
+    }
+    .item-details h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .item-details p {
+      margin: 4px 0;
+      font-size: 14px;
+      color: #555;
+    }
+    .item-actions {
+      text-align: right;
+      font-size: 14px;
+    }
+    .item-actions input {
+      width: 50px;
+      text-align: center;
+      margin-bottom: 5px;
+      padding: 3px;
+    }
+    .remove, .save {
+      background: none;
+      border: none;
+      color: #2874f0;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .offer-box {
+      background: #f7faff;
+      border: 1px solid #ddd;
+      padding: 10px;
+      border-radius: 4px;
+      margin: 10px 0;
+    }
+    .offer-box button {
+      background: #ff9f00;
+      border: none;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      float: right;
+    }
+    .place-order {
+      background: #fb641b;
+      color: #fff;
+      border: none;
+      padding: 14px;
+      width: 100%;
+      font-size: 16px;
+      margin-top: 20px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .price-details {
+      flex: 1;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      height: fit-content;
+    }
+    .price-details h3 {
+      font-size: 16px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 10px;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+    .total {
+      border-top: 1px solid #ddd;
+      padding-top: 10px;
+      font-weight: bold;
+    }
+    .green {
+      color: green;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo"><img src="https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/flipkart-plus_8d85f4.png"> <img src="https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/plus_aef861.png"></div>
+    <div class="search-container">
+      <input type="text" placeholder="Search for products, brands and more">
+      <button>🔍</button>
+    </div>
+    <div class="account">My Account ▼</div>
+  </div>
+  <div class="container">
+    <div class="cart">
+      <h2>My Cart (2 items)</h2>
+      <div class="item">
+        <img src="https://rukminim2.flixcart.com/image/224/224/xif0q/headphone/d/h/m/nord-wired-oneplus-original-imahfckk6fzdqjfk.jpeg?q=90" alt="Earphones">
+        <div class="item-details">
+          <h3>OnePlus Nord Wired</h3>
+          <p>Black, In the Ear</p>
+          <p style="color:red">Out of Stock</p>
+          <button class="save">SAVE FOR LATER</button> | 
+          <button class="remove">REMOVE</button>
+        </div>
+      </div>
+      <div class="item">
+        <img src="https://rukminim2.flixcart.com/image/224/224/xif0q/mobile/k/t/x/-original-imahbgpzbumfzkbh.jpeg?q=90" alt="Phone">
+        <div class="item-details">
+          <h3>vivo T4 5G (Phantom Grey, 256 GB)</h3>
+          <p>8 GB RAM</p>
+          <p><del>₹27,999</del> <strong class="price" data-price="23999">₹23,999</strong> <span style="color:green;">14% Off</span></p>
+          <p>+ ₹69 Protect Promise Fee</p>
+          <p>Delivery by Wed Aug 20</p>
+          <button class="save">SAVE FOR LATER</button> | 
+          <button class="remove">REMOVE</button>
+        </div>
+        <div class="item-actions">
+          <input type="number" class="quantity" value="1" min="1">
+        </div>
+      </div>
+      <div class="offer-box">
+        <strong>Complete Mobile Protection (1 Year)</strong>
+        <p>₹1,299 <del>₹1,699</del> <span style="color:green;">23% Off</span></p>
+        <button>Add Item</button>
+        <p style="font-size:12px;color:#555;">Get brand authorised repairs for all phone damages with free pickup and drop.</p>
+      </div>
+      <button class="place-order">PLACE ORDER</button>
+    </div>
+    <div class="price-details">
+      <h3>PRICE DETAILS</h3>
+      <div class="price-row"><span>Price (<span id="item-count">1</span> item)</span> <span id="price">₹27,999</span></div>
+      <div class="price-row"><span>Discount</span> <span style="color:green;" id="discount">-₹4,000</span></div>
+      <div class="price-row"><span>Protect Promise Fee</span> <span id="fee">₹69</span></div>
+      <div class="price-row total"><span>Total Amount</span> <span id="total">₹24,068</span></div>
+      <p class="green">You will save ₹3,931 on this order</p>
+    </div>
+  </div>
+
+  <!-- JS Logic -->
+  <script>
+    const quantityInput = document.querySelector(".quantity");
+    const priceElement = document.querySelector(".price");
+    const itemCountElement = document.getElementById("item-count");
+    const priceRow = document.getElementById("price");
+    const discountRow = document.getElementById("discount");
+    const feeRow = document.getElementById("fee");
+    const totalRow = document.getElementById("total");
+
+    const originalPrice = 27999;  // MRP
+    const discountedPrice = 23999; // per item
+    const discountPerItem = 4000;
+    const protectFee = 69;
+
+    function updatePrice() {
+      let quantity = parseInt(quantityInput.value);
+      if (quantity < 1) quantity = 1;
+      
+      // Update item count
+      itemCountElement.textContent = quantity;
+
+      // Calculate totals
+      let totalOriginal = originalPrice * quantity;
+      let totalDiscounted = discountedPrice * quantity;
+      let totalDiscount = discountPerItem * quantity;
+      let finalTotal = totalDiscounted + protectFee;
+
+      // Update DOM
+      priceRow.textContent = "₹" + totalOriginal.toLocaleString("en-IN");
+      discountRow.textContent = "-₹" + totalDiscount.toLocaleString("en-IN");
+      totalRow.textContent = "₹" + finalTotal.toLocaleString("en-IN");
+    }
+
+    quantityInput.addEventListener("input", updatePrice);
+  </script>
+
+</body>
+</html>
